@@ -31,6 +31,5 @@ Thumbs.db
 .idea/
 .vscode/
 
-#learn
-mini-swe-agent/*
-mini-swe-agent/
+# Upstream reference (root only)
+/mini-swe-agent/

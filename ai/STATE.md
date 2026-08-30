@@ -1,23 +1,23 @@
 # 项目状态快照 (STATE.md)
 
 * **Last Updated**: 2026-08-30
-* **Overall Status**: Phase S1 (`S1_minimal_core`) 源码实现、全套设计文档（含详细设计说明书）与测试已全部就绪
+* **Overall Status**: mini-swe-agent 与 S1_minimal_core 详细设计文档已全部交付，系统基线与理论规格完备
 
 ---
 
 ## Completed (已完成关键项)
-1. **S1 完整设计文档矩阵交付**：
-   * 详细设计说明书：[detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/detailed_design.md)（类模型、正则动作提取算法、无状态执行契约、轨迹持久化 Schema 与测试矩阵）；
-   * 需求追踪矩阵：[requirements_traceability.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/requirements_traceability.md)；
-   * 4+1 架构视图：[4_plus_1_view.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/4_plus_1_view.md)；
-   * 核心时序图：[sequence_diagrams.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/sequence_diagrams.md)。
-2. **阶段命名规范化更新 (DEC-004)**：
-   * 统一采用 `S{x}_{阶段项目名称}`（`S1_minimal_core/`），废弃 `src_S1`；主线统一为 `S/`。
-3. **Phase S1 源码实现与全量测试**：
-   * 自包含工程构建完毕，模块路径自解析支持直接运行与 pytest；
-   * 单元测试 **10 项全部通过 (10/10 Passed)**。
-4. **基准剖析与主线治理**：
-   * `docs/mini-swe-agent/` 输出五大视图与时序图；`mini-swe-agent/` 0 修改只读；`S/README.md` 确立主线受控合入红线。
+1. **上游参考项目深度剖析交付 (`docs/mini-swe-agent/`)**：
+   * 详细设计说明书：[detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/mini-swe-agent/detailed_design.md)（涵盖架构哲学、双模动作解析、异常状态机、进程治理、递归上下文合并与 SWE-bench 评测体系）；
+   * 4+1 架构视图说明书：[4_plus_1_view.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/mini-swe-agent/4_plus_1_view.md)；
+   * 核心业务时序图：[sequence_diagrams.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/mini-swe-agent/sequence_diagrams.md)；
+   * 架构机制对比总结：[architecture_analysis.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/mini-swe-agent/architecture_analysis.md)；
+   * 严格保证 `mini-swe-agent/` 0 修改只读，修正 `.gitignore` 精确匹配根目录。
+2. **Phase S1 最小核心工程交付 (`S1_minimal_core/` & `docs/S1_minimal_core/`)**：
+   * 详细设计说明书：[detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/detailed_design.md)；
+   * 需求追踪矩阵、4+1 视图与时序图；
+   * 自包含源码实现，单元测试 **10 项全部通过 (10/10 Passed)**。
+3. **主线治理规范**：
+   * 建立 `S/README.md`，确立主线受控合入红线。
 
 ---
 
