@@ -1,7 +1,15 @@
 """Unit tests for LocalEnvironment in Phase S1."""
 
 import os
+import sys
+from pathlib import Path
 import pytest
+
+# Ensure package root is in sys.path for direct script execution
+_pkg_root = str(Path(__file__).resolve().parent.parent)
+if _pkg_root not in sys.path:
+    sys.path.insert(0, _pkg_root)
+
 from swe_agent.environment import EnvironmentConfig, LocalEnvironment
 from swe_agent.exceptions import Submitted
 
@@ -39,3 +47,7 @@ def test_environment_timeout():
     res = env.execute({"command": cmd})
     assert res["returncode"] == -1
     assert "timed out" in res["exception_info"].lower()
+
+
+if __name__ == "__main__":
+    pytest.main([__file__, "-v"])
