@@ -3,13 +3,19 @@
 import json
 import logging
 import re
+import sys
 from pathlib import Path
 from typing import Any
 from pydantic import BaseModel, Field
 
+# Ensure package root is in sys.path for direct script execution
+_pkg_root = str(Path(__file__).resolve().parent.parent)
+if _pkg_root not in sys.path:
+    sys.path.insert(0, _pkg_root)
+
 from swe_agent.environment import LocalEnvironment
 from swe_agent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded
-from swe_agent.model import BaseModel as Model
+from swe_agent.model import BaseModel as Model, MockModel
 
 logger = logging.getLogger("swe_agent_s1")
 
@@ -173,3 +179,17 @@ class Agent:
             },
         }
         p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    print("[S1_minimal_core] Running Agent demo with MockModel...")
+    demo_model = MockModel(
+        responses=[
+            "THOUGHT: Inspect directory structure.\n```bash\npython --version\n```",
+            "THOUGHT: Task verified. Submitting final patch.\n```bash\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\nS1 Agent Self-Test Passed.\n```",
+        ]
+    )
+    demo_env = LocalEnvironment()
+    demo_agent = Agent(model=demo_model, env=demo_env)
+    res = demo_agent.run("Demonstrate S1 Agent Loop")
+    print(f"Status: {res['exit_status']}, Steps: {res['steps']}, Submission: {res['submission']}")

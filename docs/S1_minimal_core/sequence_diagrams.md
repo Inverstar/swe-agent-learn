@@ -25,27 +25,27 @@ sequenceDiagram
         
         Agent->>Model: query(messages)
         activate Model
-        Model-->>Agent: {"role": "assistant", "content": "THOUGHT...\n```bash\nls -la\n```"}
+        Model-->>Agent: model_message with bash command
         deactivate Model
         
-        Agent->>Agent: parse_bash_action(content) ➔ action: {"command": "ls -la"}
+        Agent->>Agent: parse_bash_action(content) -> action
         Agent->>Agent: messages.append(assistant_message)
         
         Agent->>Env: execute(action)
         activate Env
         Env->>Subproc: subprocess.run(command, shell=True, capture_output=True)
         activate Subproc
-        Subproc-->>Env: CompletedProcess(returncode=0, stdout="...")
+        Subproc-->>Env: CompletedProcess(returncode=0, stdout)
         deactivate Subproc
         Env->>Env: _check_finished(output)
-        Env-->>Agent: {"output": "...", "returncode": 0}
+        Env-->>Agent: execution_output (returncode, output)
         deactivate Env
         
         Agent->>Agent: messages.append(user_observation_message)
         deactivate Agent
     end
 
-    Agent-->>Runner: 返回结果字典 {"exit_status": "Submitted", "submission": "..."}
+    Agent-->>Runner: 返回结果字典 (exit_status, submission)
     deactivate Agent
 ```
 
@@ -59,7 +59,7 @@ sequenceDiagram
     participant Agent as Agent
     participant Env as LocalEnvironment
 
-    Agent->>Env: execute(action={"command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n<patch>"})
+    Agent->>Env: execute(action with SUBMIT token)
     activate Env
     Env->>Env: 执行命令并检查输出首行
     Env-->>Agent: 抛出 Submitted 异常 (含 submission 内容)
@@ -67,7 +67,7 @@ sequenceDiagram
     
     activate Agent
     Agent->>Agent: 捕获 Submitted 异常
-    Agent->>Agent: messages.append({"role": "exit", ...})
+    Agent->>Agent: messages.append(exit_message)
     Agent->>Agent: 退出 run() 循环
     deactivate Agent
 ```

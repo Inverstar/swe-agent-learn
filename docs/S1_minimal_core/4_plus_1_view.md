@@ -8,11 +8,11 @@
 
 ```mermaid
 flowchart LR
-    User([开发者 / CLI 用户]) --> UC1[执行单任务代码修复与探索]
-    User --> UC2[运行自动化测试与模拟测试]
+    User["开发者 / CLI 用户"] --> UC1["执行单任务代码修复与探索"]
+    User --> UC2["运行自动化测试与模拟测试"]
     
-    subgraph S1 Minimal System
-        UC1 --> AgentLoop[极简 Agent 循环]
+    subgraph S1 ["S1 Minimal System"]
+        UC1 --> AgentLoop["极简 Agent 循环"]
         UC2 --> AgentLoop
     end
 ```
@@ -75,15 +75,15 @@ classDiagram
 
 ```mermaid
 flowchart TD
-    Start([Agent.run(task)]) --> Init[初始化 System + User Prompt]
-    Init --> Loop{循环未完成}
-    Loop --> Step[Agent.step()]
-    Step --> Query[Agent.query() ➔ Model.query(messages)]
-    Query --> Parse[parse_bash_action(model_output)]
-    Parse --> Execute[Env.execute(action) ➔ subprocess.run]
-    Execute --> CheckSubmit{是否包含 SUBMIT 标志?}
-    CheckSubmit -- 是 --> ThrowSubmit[抛出 Submitted 异常 ➔ 提取 Patch ➔ 结束]
-    CheckSubmit -- 否 --> AppendObs[格式化 Observation 并追加至 messages]
+    Start(["Agent.run(task)"]) --> Init["初始化 System + User Prompt"]
+    Init --> Loop{"循环未完成"}
+    Loop --> Step["Agent.step()"]
+    Step --> Query["Agent.query() -> Model.query(messages)"]
+    Query --> Parse["parse_bash_action(model_output)"]
+    Parse --> Execute["Env.execute(action) -> subprocess.run"]
+    Execute --> CheckSubmit{"是否包含 SUBMIT 标志?"}
+    CheckSubmit -- 是 --> ThrowSubmit["抛出 Submitted 异常 -> 提取 Patch -> 结束"]
+    CheckSubmit -- 否 --> AppendObs["格式化 Observation 并追加至 messages"]
     AppendObs --> Loop
 ```
 

@@ -2,8 +2,15 @@
 
 import os
 import subprocess
+import sys
+from pathlib import Path
 from typing import Any
 from pydantic import BaseModel, Field
+
+# Ensure package root is in sys.path for direct script execution
+_pkg_root = str(Path(__file__).resolve().parent.parent)
+if _pkg_root not in sys.path:
+    sys.path.insert(0, _pkg_root)
 
 from swe_agent.exceptions import Submitted
 
