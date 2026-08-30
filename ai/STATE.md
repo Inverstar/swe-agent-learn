@@ -1,27 +1,31 @@
 # 项目状态快照 (STATE.md)
 
 * **Last Updated**: 2026-08-30
-* **Overall Status**: Phase S0 - 上下文体系初始化已就绪 (Context & Governance Baseline Ready)
+* **Overall Status**: Phase S1 (`S1_minimal_core`) 已圆满完成并规范化命名，准备进入 Phase S2
 
 ---
 
 ## Completed (已完成关键项)
-1. **PCMP 规范建立**：确认并完善 `PROJECT_CONTEXT_ZH.md` 与 `PROJECT_CONTEXT.md` 协议规范。
-2. **基准参考隔离**：`mini-swe-agent` 上游代码库已配置为独立学习参考源并完成 `.gitignore` 隔离。
-3. **`ai/` 上下文体系初始化**：
-   * `PROJECT.md`：确立项目愿景、核心目标与边界范围；
-   * `ARCHITECTURE.md`：确立核心架构、模块职责与双轨目录布局；
-   * `STATE.md`：建立毫秒级可读的状态快照；
-   * `TASK.md`：确立当前唯一活动任务规范；
-   * `PLAN.md`：制定 S0~S4 及 Continuous 主干演进里程碑；
-   * `DECISIONS.md`：登记 DEC-001 (PCMP 规范与双轨工程) 及 DEC-002 (无状态 Subprocess 极简 Agent)；
-   * `ISSUES.md`：建立初始已知问题与风险追踪表；
-   * `sessions/`：初始化会话归档目录并沉淀 `SESSION-2026-08-30-001.md`。
+1. **阶段命名规范化更新 (DEC-004)**：
+   * 落实用户要求，将分阶段工程命名全面统一为 `S{x}_{阶段项目名称}`（如 `S1_minimal_core/`），**杜绝使用 `src_S1` 形式**；
+   * 主线工程统一命名为 `S/`；
+   * 阶段文档目录统一为 `docs/S{x}_{阶段项目名称}/`（如 `docs/S1_minimal_core/`）。
+2. **基准剖析与五大视图交付**：
+   * 在 `docs/mini-swe-agent/` 输出 `4_plus_1_view.md`、`sequence_diagrams.md` 与 `architecture_analysis.md`；
+   * 严格遵守只读约束，`mini-swe-agent/` 0 修改。
+3. **渐进式演进规划**：
+   * 在 `docs/roadmap_s1_sx.md` 提取最小核心并建立 S1~Sx 阶段开发路线。
+4. **Phase S1 最小核心工程与设计文档落地**：
+   * 在 `docs/S1_minimal_core/` 沉淀追踪矩阵与架构时序图；
+   * 在 `S1_minimal_core/` 构建完整自包含工程并实现核心组件；
+   * 运行 `pytest S1_minimal_core/tests` **10 项测试全部通过 (10/10 Passed)**。
+5. **主线工程治理规范建立**：
+   * 建立 `S/README.md`，严格确立“禁止 AI 自行合入，合入必须依人类明确指令”的治理红线。
 
 ---
 
 ## In Progress (进行中事项)
-* 准备 Phase S1 阶段规划，启动 `phases/S1-minimal-core` 与专属设计文档 (`docs/S1-minimal-core/`)。
+* 准备开启 Phase S2（`S2_environments` 环境抽象与沙箱隔离容器支持）。
 
 ---
 
@@ -31,10 +35,10 @@
 ---
 
 ## Current Risks & Focus (当前风险与焦点)
-* **当前焦点**：严格落实 PCMP 规范要求，在 Phase S1 启动时首先编写 `requirements_traceability.md`、`4_plus_1_view.md` 和 `sequence_diagrams.md`，实现需求到代码方法的正向映射。
-* **潜在风险**：避免从参考代码中直接搬运非必要复杂特性，保持 S1 阶段核心代码自包含且控制在最小行数。
+* **当前焦点**：在 Phase S2 中抽象统一的 `Environment` 接口，解决 Docker 容器隔离与跨平台 Windows/Linux 适配。
+* **治理红线**：严禁私自修改 `S/` 或 `mini-swe-agent/`；阶段命名严格遵守 `S{x}_{阶段项目名称}`。
 
 ---
 
 ## Immediate Next Action (下一步即时动作)
-* 建立 Phase S1 文档目录 `docs/S1-minimal-core/` 并编写需求-功能-代码方法追踪矩阵 `requirements_traceability.md`。
+* 响应人类指令，规划并启动 Phase S2 阶段设计文档 `docs/S2_environments/requirements_traceability.md` 与 `S2_environments/`。

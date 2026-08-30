@@ -13,13 +13,16 @@
 2. **Code as Ground Truth**: When documentation conflicts with actual code, the source code and tests are authoritative. Stale documentation must be updated.
 3. **Minimal Context**: Maintain only decision-relevant and actionable information. Old sessions should be periodically compressed.
 4. **AI-Agnostic**: Independent of any specific model, IDE, prompt format, or agent platform. Operates solely via filesystem and Markdown.
-5. **Phase-Independent Architecture & Traceability Specification**: Each development phase must maintain its own independent specifications under `docs/S{N}-{short_name}/` (e.g. `docs/S1-minimal-core/`):
+5. **Phase-Independent Architecture & Traceability Specification**: Each development phase must maintain its own independent specifications under `docs/S{x}_{stage_name}/` (e.g. `docs/S1_minimal_core/`):
    * **Requirements-Features-Methods Traceability Matrix (`requirements_traceability.md`)**: Defines a clear mapping from user requirements to system capabilities and concrete code methods/functions, enabling future AI-driven iterative design and development;
    * **Independent 4+1 Architectural View (`4_plus_1_view.md`)** and **Core Sequence Diagrams (`sequence_diagrams.md`)**: Accurately documents physical implementations, component dependencies, and invocation boundaries.
-6. **Decoupling Protocol from Product Code**: PCMP is strictly an engineering management protocol for human-AI collaboration on this repository. It must NEVER be hardcoded into product source code (e.g. `backend/`, `frontend/`) as a business dependency. The developed product must remain general-purpose and independent.
+6. **Decoupling Protocol from Product Code**: PCMP is strictly an engineering management protocol for human-AI collaboration on this repository. It must NEVER be hardcoded into product source code as a business dependency. The developed product must remain general-purpose and independent.
 7. **Dual-Track Project Structure & Standard Naming (S & S1~Sx)**:
-   * **Phase Standalone Projects (`phases/S{N}-{short_name}/` ➔ e.g. `phases/S1-minimal-core/`)**: Named with `S` + stage index + stage abbreviation. Each phase maintains its own self-contained codebase specifically fulfilling that phase's milestone goals, facilitating independent retrospective analysis.
-   * **Continuous Evolution Project (`continuous/` ➔ S)**: Represents the full integrated product, merging verified code from completed phases as development progresses.
+   * **Phase Standalone Projects (`S{x}_{stage_name}/` ➔ e.g. `S1_minimal_core/`, `S2_environments/`)**: Named strictly with `S` + stage index + `_` + stage name (e.g. `S1_minimal_core/`, **NEVER `src_S1` format**). Each phase maintains its own self-contained codebase specifically fulfilling that phase's milestone goals, facilitating independent retrospective analysis.
+   * **Continuous Evolution Project (`S/`)**: Represents the full integrated product. **Strict Rule**: Merging code from phases (S1~Sx) into mainline `S/` MUST only be executed upon explicit human instructions; AI is strictly forbidden from self-merging.
+8. **Reference Immutability & Dedicated Docs Isolation**:
+   * Strictly prohibited from modifying any files in `mini-swe-agent/` (must remain 100% read-only);
+   * All architectural analyses, 4+1 views, and sequence diagrams for `mini-swe-agent` must be placed under `docs/mini-swe-agent/`.
 
 ---
 
