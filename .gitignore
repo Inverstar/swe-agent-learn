@@ -33,3 +33,10 @@ Thumbs.db
 
 # Upstream reference (root only)
 /mini-swe-agent/
+
+# Agent runtime trajectories & execution artifacts
+*.traj
+trajectory.json
+trajectory_demo.json
+trajectories/
+runs/
