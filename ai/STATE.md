@@ -1,20 +1,19 @@
 # 项目状态快照 (STATE.md)
 
 * **Last Updated**: 2026-08-30
-* **Overall Status**: S1_minimal_core 原生对话交互模式升级完毕，全套详细设计与测试通过
+* **Overall Status**: 面试题库分层体系构建完毕，与 4+1 架构视图同级交付
 
 ---
 
 ## Completed (已完成关键项)
-1. **交互运行器升级为原生对话模式**：
-   * 在 [runner.py](file:///c:/Night/github.com/Inverstar/swe-agent-learn/S1_minimal_core/swe_agent/runner.py) 中实现对话交互循环（自动引导模型选择、任务输入、执行结果展示与循环接单）；
-   * 无需任何命令行参数，直接执行 `python S1_minimal_core/swe_agent/runner.py` 即可进入交互会话；
-   * 兼顾参数化批量脚本调用（支持 `-t` 传参直接执行）。
-2. **详细设计文档全量交付**：
-   * [docs/mini-swe-agent/detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/mini-swe-agent/detailed_design.md)（上游基准详细设计）；
-   * [docs/S1_minimal_core/detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/detailed_design.md)（S1 核心详细设计）。
-3. **单元测试全量验证**：
-   * `pytest S1_minimal_core/tests -v` **10 项全部通过 (10/10 Passed)**。
+1. **分层面试题库矩阵构建与交付**：
+   * **全局共性题库**：[docs/INTERVIEW_QA.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/INTERVIEW_QA.md)（涵盖四大板块通用考点、Python 底层原理、OS 通信与导航索引）；
+   * **上游基准专项题库**：[docs/mini-swe-agent/interview_qa.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/mini-swe-agent/interview_qa.md)（涵盖 Docker/Singularity 沙箱、双模解析、`recursive_merge`、SWE-bench 评测与 `inspector.py` TUI）；
+   * **Phase S1 最小核心专项题库**：[docs/S1_minimal_core/interview_qa.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/interview_qa.md)（涵盖 ~100 行控制流、确定性 Mock 单元测试、`sys.path` 根治、原生交互对话终端与 Pydantic 踩坑）。
+2. **PCMP 规范升级**：
+   * 在 [PROJECT_CONTEXT_ZH.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/PROJECT_CONTEXT_ZH.md) 与 [PROJECT_CONTEXT.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/PROJECT_CONTEXT.md) 中正式确立 `interview_qa.md` 与 4+1 视图同等层级管理。
+3. **Phase S1 源码与全套设计资产**：
+   * `S1_minimal_core/` 源码自包含，单元测试 10/10 全部通过。
 
 ---
 
@@ -25,6 +24,12 @@
 
 ## Blocked (阻塞事项)
 * 无阻塞。
+
+---
+
+## Current Risks & Focus (当前风险与焦点)
+* **当前焦点**：Phase S2 中统一 `Environment` 接口抽象，支持 Docker 容器隔离与跨平台 Windows/Linux 适配。
+* **治理红线**：严禁私自修改 `S/` 或 `mini-swe-agent/`。
 
 ---
 

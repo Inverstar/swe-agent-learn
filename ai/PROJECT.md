@@ -44,6 +44,7 @@
 * `S3_models_tools/`：Phase S3 模型适配层（LiteLLM 接入、Interleaved Thinking、成本统计与输出解析）；
 * `S4_swebench_eval/`：Phase S4 SWE-bench 评测套件与 Trajectory 轨迹收集器；
 * `S/`：持续演进主工程（汇聚各阶段稳定能力，**仅在人工明确指令下合入**）；
+* `docs/INTERVIEW_QA.md`：核心技术面试问答指南（涵盖架构亮点、难点拆解、基础知识与 15 道高频真题）；
 * `docs/S{x}_{阶段项目名称}/`：各阶段专属追踪矩阵与架构设计图档；
 * `ai/`：PCMP 规范下的完整上下文维护。
 

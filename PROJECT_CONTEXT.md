@@ -15,14 +15,18 @@
 4. **AI-Agnostic**: Independent of any specific model, IDE, prompt format, or agent platform. Operates solely via filesystem and Markdown.
 5. **Phase-Independent Architecture & Traceability Specification**: Each development phase must maintain its own independent specifications under `docs/S{x}_{stage_name}/` (e.g. `docs/S1_minimal_core/`):
    * **Requirements-Features-Methods Traceability Matrix (`requirements_traceability.md`)**: Defines a clear mapping from user requirements to system capabilities and concrete code methods/functions, enabling future AI-driven iterative design and development;
-   * **Independent 4+1 Architectural View (`4_plus_1_view.md`)** and **Core Sequence Diagrams (`sequence_diagrams.md`)**: Accurately documents physical implementations, component dependencies, and invocation boundaries.
+   * **Independent 4+1 Architectural View (`4_plus_1_view.md`)** and **Core Sequence Diagrams (`sequence_diagrams.md`)**: Accurately documents physical implementations, component dependencies, and invocation boundaries;
+   * **Detailed Design Document (`detailed_design.md`)** and **Phase-Specific Interview QA (`interview_qa.md`)**: Tailored technical deep-dives and interview questions for that specific phase.
 6. **Decoupling Protocol from Product Code**: PCMP is strictly an engineering management protocol for human-AI collaboration on this repository. It must NEVER be hardcoded into product source code as a business dependency. The developed product must remain general-purpose and independent.
 7. **Dual-Track Project Structure & Standard Naming (S & S1~Sx)**:
    * **Phase Standalone Projects (`S{x}_{stage_name}/` ➔ e.g. `S1_minimal_core/`, `S2_environments/`)**: Named strictly with `S` + stage index + `_` + stage name (e.g. `S1_minimal_core/`, **NEVER `src_S1` format**). Each phase maintains its own self-contained codebase specifically fulfilling that phase's milestone goals, facilitating independent retrospective analysis.
    * **Continuous Evolution Project (`S/`)**: Represents the full integrated product. **Strict Rule**: Merging code from phases (S1~Sx) into mainline `S/` MUST only be executed upon explicit human instructions; AI is strictly forbidden from self-merging.
 8. **Reference Immutability & Dedicated Docs Isolation**:
    * Strictly prohibited from modifying any files in `mini-swe-agent/` (must remain 100% read-only);
-   * All architectural analyses, 4+1 views, and sequence diagrams for `mini-swe-agent` must be placed under `docs/mini-swe-agent/`.
+   * All architectural analyses, 4+1 views, sequence diagrams, detailed designs, and specific interview QAs for `mini-swe-agent` must be placed under `docs/mini-swe-agent/`.
+9. **Tiered Interview QA Specification**:
+   * **Global Shared QA (`docs/INTERVIEW_QA.md`)**: Cross-cutting Agent architecture philosophy, Python core mechanics (GIL/Closures/Deadlocks), OS signals, and general engineering practices;
+   * **Phase/Project Specific QA (`docs/{project_or_phase}/interview_qa.md`)**: In-depth questions specific to the concrete implementation, placed alongside 4+1 views.
 
 ---
 

@@ -15,14 +15,18 @@
 4. **AI 与平台无关 (AI-Agnostic)**：不绑定任何特定模型、IDE、Prompt 或平台，仅依赖文件系统与 Markdown 运作。
 5. **阶段技术文档独立性与追踪规范 (Phase-Independent Architecture & Traceability)**：每个演进阶段都必须在 `docs/S{x}_{阶段项目名称}/`（如 `docs/S1_minimal_core/`）维护该阶段专属的：
    * **需求-功能-方法追踪矩阵说明书 (`requirements_traceability.md`)**：建立清晰的「需求 ➔ 功能 ➔ 代码落地方法」全链路映射表，支持后续追加需求驱动 AI 自动化设计与开发；
-   * **独立 4+1 架构视图 (`4_plus_1_view.md`)** 与 **核心时序图 (`sequence_diagrams.md`)**：精准刻画该阶段的代码物理实现、组件依赖与调用边界。
+   * **独立 4+1 架构视图 (`4_plus_1_view.md`)** 与 **核心时序图 (`sequence_diagrams.md`)**：精准刻画该阶段的代码物理实现、组件依赖与调用边界；
+   * **详细设计说明书 (`detailed_design.md`)** 与 **阶段专属面试题库 (`interview_qa.md`)**：针对该阶段技术细节、踩坑与考点进行专项沉淀。
 6. **管理协议与产品代码严格解耦 (Decoupling Protocol from Product Code)**：PCMP 仅是指导人类与 AI 协作管理本仓库的工程规范，严禁将其作为业务逻辑或运行依赖硬编码进产品源码中。被开发的产品必须保持高度通用性，能够独立运行于任意用户工作区。
 7. **双轨工程目录管理与标准命名 (Dual-Track: S & S1~Sx)**：
    * **分阶段工程 (`S{x}_{阶段项目名称}/` ➔ 如 `S1_minimal_core/`, `S2_environments/`)**：统一采用 `S` + 阶段序号 + `_` + 阶段项目名称命名（**严禁使用 `src_S1` 形式**），每个阶段独立建目录开发，代码自包含，专一实现该阶段目标，便于代码回溯与独立对比。
    * **持续演进主工程 (`S/`)**：作为最终集成的完整形态项目。**严格规范**：后续各阶段（S1~Sx）向主线 `S/` 的合入必须依据用户的明确指令操作，AI 严禁私自合入。
 8. **参考库纯只读与专属分析目录 (Reference Immutability & Docs Isolation)**：
    * 严禁修改 `mini-swe-agent/` 中的任何文件，保持其作为上游基准参考库的纯粹只读性；
-   * 对 `mini-swe-agent` 所做的架构剖析文档、4+1 视图与时序图统一放置在 `docs/mini-swe-agent/` 中。
+   * 对 `mini-swe-agent` 所做的架构剖析文档、4+1 视图、时序图、详细设计与专项面试题库统一放置在 `docs/mini-swe-agent/` 中。
+9. **分层面试与技术沉淀规范 (Tiered Interview QA Specification)**：
+   * **全局共性题库 (`docs/INTERVIEW_QA.md`)**：沉淀跨项目的 Agent 核心哲学、Python 通用底层机制（GIL/闭包/死锁）、OS 信号与通用工程实践；
+   * **项目专属题库 (`docs/{项目或阶段}/interview_qa.md`)**：针对具体阶段与原项目的核心实现细节进行下沉式专项考察，与 4+1 视图同等层级管理。
 
 ---
 
