@@ -1,31 +1,27 @@
 # 当前活动任务 (TASK.md)
 
 ## Current Task & Objective (任务名称与核心目标)
-* **任务名称**：落实阶段工程标准命名规范 `S{x}_{阶段项目名称}` 并完成 S1 重构
-* **核心目标**：按照用户明确要求，禁止使用 `src_S1` 形式，将阶段工程全面统一为 `S{x}_{阶段项目名称}`（如 `S1_minimal_core/`），主线统一为 `S/`，并在 PCMP 协议、ADR (DEC-004) 及全套文档中固化此命名规则。
+* **任务名称**：生成 Phase S1 详细设计文档并完善全套技术规格
+* **核心目标**：在 `docs/S1_minimal_core/` 输出涵盖类模型、动作提取算法、无状态执行契约、轨迹 Schema 及质量验证矩阵的详细设计说明书 [detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/detailed_design.md)。
 
 ---
 
 ## Why & Scope (必要性与范围)
 
 ### Why (必要性)
-增强分阶段工程的语义直观性与可读性，使阶段目标一目了然。
+为 S1 阶段源码提供精确到底层的设计规格说明，固化核心机理，为后续 S2~Sx 演进提供严格的架构参照物。
 
 ### Scope Included (包含范围)
-1. 将 `src_S1/` 重命名为 `S1_minimal_core/`；
-2. 将 `docs/S1/` 重命名为 `docs/S1_minimal_core/`；
-3. 将 `src_S/` 重命名为 `S/`；
-4. 更新 `PROJECT_CONTEXT_ZH.md`、`PROJECT_CONTEXT.md`、`ai/DECISIONS.md` (DEC-004)、`docs/roadmap_s1_sx.md` 及全套 S1 阶段文档；
-5. 运行 `pytest S1_minimal_core/tests` 验证重命名后测试 100% 通过。
+1. 编写 [docs/S1_minimal_core/detailed_design.md](file:///c:/Night/github.com/Inverstar/swe-agent-learn/docs/S1_minimal_core/detailed_design.md)；
+2. 梳理类结构、接口契约表、正则算法流程与异常体系；
+3. 更新全局状态快照 `ai/STATE.md`。
 
 ---
 
 ## Acceptance Criteria (验收标准)
-- [x] 1. `src_S1/` 目录已成功重构为 `S1_minimal_core/`；
-- [x] 2. `docs/S1_minimal_core/` 文档路径已对齐；
-- [x] 3. `S/` 主线目录已规范命名；
-- [x] 4. DEC-004 登记完成，PCMP 协议明确禁止使用 `src_S1` 格式；
-- [x] 5. `pytest S1_minimal_core/tests` **10/10 测试通过**。
+- [x] 1. `docs/S1_minimal_core/detailed_design.md` 编写完成，包含类图、算法流程、API 契约与 Trajectory Schema；
+- [x] 2. 文档中的 Mermaid 图表语法合规无误；
+- [x] 3. 与现有源码实现保持 100% 一致。
 
 ---
 
